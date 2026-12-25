@@ -1,4 +1,8 @@
 {
+    "include": [
+        "~/.config/waybar/local.json",
+        "~/.config/waybar/tray.json"
+    ],
     "layer": "top",
     "position": "bottom",
     "height": 30,
@@ -25,11 +29,7 @@
         "drawer": {
             "transition-duration": 300,
             "transition-left-to-right": false
-        },
-        "modules": [
-            "custom/tray-icon",
-            "tray"
-        ]
+        }
     },
     "custom/tray-icon": {
         "format": "󰀻",
@@ -94,7 +94,7 @@
         "format-no-controller": "",
         "format-connected": "󰂱",
         "tooltip-format-connected": "{device_enumerate}",
-        "on-click": "ghostty -e bluetoothctl"
+        "on-click": "uwsm app -- ghostty -e bluetoothctl"
     },
     "wireplumber": {
         "format": "{icon}",
@@ -105,23 +105,24 @@
             "󰕾"
         ],
         "scroll-step": 5,
-        "on-click": "pavucontrol",
+        "on-click": "uwsm app -- pavucontrol",
         "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
     "network": {
-        "format-wifi": "",
+        "format-wifi": "󰤨",
         "format-ethernet": "󰈀",
         "format-disconnected": "󰤮",
         "tooltip-format": "{essid} ({signalStrength}%)",
-        "on-click": "ghostty -e nmtui"
+        "on-click": "uwsm app -- ghostty -e nmtui"
     },
     "battery": {
         "states": {
             "critical": 12
         },
         "format": "{capacity}%",
-        "tooltip-format": "{time} ({capacity}%)"
+        "tooltip-format": "{timeTo} ({capacity}%)\n{power:.1f} W",
+        "tooltip-format-charging": "󱐋 {timeTo} ({capacity}%)\n{power:.1f} W"
     },
     "clock": {
         "format": "{:%a %d %b  %H:%M}",

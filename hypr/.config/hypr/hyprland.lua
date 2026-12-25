@@ -4,8 +4,10 @@
 
 -- ASUS TUF A14 (FA401GM) internal panel. No external outputs.
 -- Scale 1.6 keeps the logical size whole: 2560/1.6 = 1600, 1600/1.6 = 1000.
+-- Matched by description: the eDP-N number depends on whether amdgpu or nvidia
+-- loads first, so it can change on any boot.
 hl.monitor({
-    output = "eDP-1",
+    output = "desc:BOE NE140QDM-NX8",
     mode = "2560x1600@165",
     position = "auto",
     scale = "1.6",
@@ -86,7 +88,7 @@ hl.config({
     -- https://wiki.hypr.land/Configuring/Variables/#general
     general = {
         gaps_in = 2,
-        gaps_out = 1,
+        gaps_out = 4,
         border_size = 1,
         -- The accent marks focus and nothing else.
         col = {

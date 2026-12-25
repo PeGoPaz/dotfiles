@@ -5,7 +5,7 @@ Monochrome Hyprland setup for an ASUS TUF A14 (FA401GM) running CachyOS.
 Off-black greyscale with a single purple accent.
 
 Hardware this is written for: Ryzen AI 9 465 with its Radeon iGPU plus NVIDIA
-RTX 5060 (dGPU), a single internal panel `eDP-1` at 2560x1600@165, Limine as the bootloader. 
+RTX 5060 (dGPU), a single internal panel at 2560x1600@165, Limine as the bootloader. 
 
 ## Credits
 
@@ -73,13 +73,13 @@ Do this in order:
    stow hypr ghostty waybar fuzzel mako nvim
    stow --no-folding gtk qt6ct kde fish
    ./apply-colours.sh
-   systemctl --user enable waybar.service
+   systemctl --user enable waybar.service hyprpaper.service hypridle.service hyprsunset.service
    ```
    The clone lives in `~/.dotfiles`, hidden like the configs it links; stow links into its parent directory, which is `~`.
 
    Those four packages need `--no-folding`. Without it, stow links a whole directory if it does not exist yet - `~/.config/qt6ct`, say - and programs then save their own files into the repository: qt6ct its `qt6ct.conf`, GTK its `bookmarks`, fish its `fish_variables`. `apply-colours.sh` handles the files that cannot be stowed at all, see [GTK and Qt colours](#gtk-and-qt-colours).
 
-   Waybar is not in Hyprland's autostart; it runs as the `waybar.service` user unit that the package ships, and `enable` hooks it to the session. See [Notes](#notes).
+   Waybar, hyprpaper, hypridle and hyprsunset are not in Hyprland's autostart; they run as the user units their packages ship, and `enable` hooks them to the session. Without hypridle nothing locks the screen. See [Notes](#notes).
 5. Log out and back in, then run `~/.config/hypr/scripts/check.sh`.
 
 Until the [cleanup](#cleaning-up-the-stock-setup), the login screen is greetd running `noctalia-greeter`. It offers both "Hyprland" and "Hyprland (uwsm-managed)". This config works in either, but only the uwsm one has a bar, since Waybar starts with the uwsm session. The uwsm one also picks up CachyOS's `~/.config/uwsm/env`, which sets the cursor theme and Qt theming. The cleanup replaces the greeter with autologin into the uwsm session.
@@ -125,14 +125,14 @@ tail -60 ~/.local/share/hyprland/hyprland.log
 
 ## Assumptions that only the hardware can confirm
 
-Every config in this repo has been checked key by key against the source of the version the repositories actually ship - Hyprland 0.57.2, hyprlock 0.9.8, hypridle 0.1.8, hyprpaper 0.8.5, hyprsunset 0.4.0, Waybar 0.16.0, mako 1.11, fuzzel 1.15.1. 
+Every config in this repo has been checked key by key against the source of the version the repositories shipped at the time - Hyprland 0.56.2, hyprlock 0.9.6, hypridle 0.1.8, hyprpaper 0.8.4, hyprsunset 0.4.0, Waybar 0.15.0, mako 1.11, fuzzel 1.15. It has since been updated to Hyprland 0.57.2, hyprlock 0.9.8, hyprpaper 0.8.5 and Waybar 0.16.0 without repeating that check; `check.sh` passes on them.
 Ghostty's config is validated by `ghostty +validate-config`, and the Neovim setup was installed and started for real.
 
 What that checking cannot settle is anything that depends on the machine. These four are the remainder, and `check.sh` tests all of them:
 
 | Assumption | How to check | If it is wrong |
 |---|---|---|
-| `2560x1600@165` is accepted on `eDP-1` | `hyprctl monitors` | Edit the monitor block |
+| `2560x1600@165` is accepted on the panel | `hyprctl monitors` | Edit the monitor block |
 | Keyboard backlight device `asus::kbd_backlight` | `brightnessctl -l` | One line in `hypridle.conf` |
 | Output shape of `asusctl profile get` | Run it by hand | Waybar profile module shows empty |
 | `immediate` tears cleanly on NVIDIA | Launch something from Steam | Drop the `immediate` rule |
@@ -363,7 +363,7 @@ The lid is handled by systemd-logind, not by a Hyprland bind: logind suspends on
 ## Notes
 
 - Clicking the network icon opens `nmtui` and the bluetooth icon opens `bluetoothctl`, both in Ghostty. Neither needs an extra package.
-- Waybar shows CPU load, CPU temperature, memory and, on battery, the power draw next to the charge. The temperature is the CPU's `k10temp` sensor, found through `hwmon-path-abs` so a changed `hwmonN` number does not break it, and it turns red from 95°. There is no NVIDIA temperature on purpose: polling `nvidia-smi` wakes the dGPU and costs battery.
+- Waybar shows CPU load, CPU temperature, memory and the charge; the battery tooltip adds the time left and the power draw. The temperature is the CPU's `k10temp` sensor, found through `hwmon-path-abs` so a changed `hwmonN` number does not break it, and it turns red from 95°. There is no NVIDIA temperature on purpose: polling `nvidia-smi` wakes the dGPU and costs battery.
 - Waybar has no persistent workspaces any more - only occupied ones show.
 - Waybar runs as the systemd user unit `waybar.service` from the waybar package, enabled once with `systemctl --user enable waybar.service`, not from Hyprland's autostart. The unit starts with `graphical-session.target` and has `Restart=on-failure`, so a crashed bar comes back by itself. Its output and crash messages go to the journal: `journalctl --user -u waybar`.
 - Only the uwsm session reaches `graphical-session.target`. The fallback session after a logout - `agreety` starting `start-hyprland` - is not uwsm, so it has no bar. That is accepted: it is only there for getting back in.

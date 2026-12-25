@@ -1,0 +1,8 @@
+{
+    "group/tray-group": {
+        "modules": [
+            "custom/tray-icon",
+            "tray"
+        ]
+    }
+}

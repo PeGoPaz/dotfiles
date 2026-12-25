@@ -49,7 +49,18 @@ window#waybar #hyprland-workspaces button:hover label {
     color: #e6e6e6;
 }
 
-/* Focus is the one place the accent appears */
+window#waybar #workspaces button.visible,
+window#waybar #hyprland-workspaces button.visible {
+    color: #e6e6e6;
+}
+
+window#waybar #workspaces button.visible label,
+window#waybar #hyprland-workspaces button.visible label {
+    color: #e6e6e6;
+}
+
+/* Focus is the one place the accent appears. The focused workspace is
+   .visible as well, so these rules have to come after the ones above. */
 window#waybar #workspaces button.active,
 window#waybar #workspaces button.focused,
 window#waybar #hyprland-workspaces button.active,
@@ -63,16 +74,6 @@ window#waybar #workspaces button.focused label,
 window#waybar #hyprland-workspaces button.active label,
 window#waybar #hyprland-workspaces button.focused label {
     color: #c678dd;
-}
-
-window#waybar #workspaces button.visible,
-window#waybar #hyprland-workspaces button.visible {
-    color: #e6e6e6;
-}
-
-window#waybar #workspaces button.visible label,
-window#waybar #hyprland-workspaces button.visible label {
-    color: #e6e6e6;
 }
 
 #window {

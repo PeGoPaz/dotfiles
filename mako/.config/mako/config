@@ -10,7 +10,7 @@ margin=8
 width=340
 default-timeout=5000
 layer=overlay
-anchor=top-right
+anchor=bottom-right
 max-visible=5
 
 [urgency=low]
