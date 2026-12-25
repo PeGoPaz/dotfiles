@@ -6,3 +6,7 @@ function fish_greeting
 end
 
 export PATH="$HOME/.local/bin:$PATH"
+set -gx DIFFPROG "nvim -d"
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"
