@@ -12,3 +12,9 @@ wallpapers/
 # fish rewrites this for every universal variable (EDITOR, VISUAL, ...); it is
 # machine state, not config
 fish_variables
+
+# Local-only personal modules - keep off GitHub.
+# tailscale.sh stays untracked+ignored; the tailscale module in waybar/config and
+# the #custom-tailscale rule in waybar/style.css are kept local with
+# `git update-index --skip-worktree` on those two files (`git ls-files -v` lists them as S).
+waybar/.config/waybar/scripts/tailscale.sh
