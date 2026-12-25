@@ -4,9 +4,8 @@
 
 -- ASUS TUF A14 (FA401GM) internal panel. No external outputs.
 -- Scale 1.6 keeps the logical size whole: 2560/1.6 = 1600, 1600/1.6 = 1000.
--- UNVERIFIED: confirm the mode is accepted with `hyprctl monitors`.
 hl.monitor({
-    output = "eDP-2",
+    output = "eDP-1",
     mode = "2560x1600@165",
     position = "auto",
     scale = "1.6",
@@ -364,9 +363,10 @@ hl.window_rule({
 hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("mako")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("hyprsunset")
+    -- hyprpaper, hypridle and hyprsunset are CachyOS's own systemd user units
+    -- (Restart=on-failure, PartOf=graphical-session.target). They are enabled
+    -- with `systemctl --user enable --now <unit>`; starting them here as well
+    -- would spawn a second, un-managed copy.
     hl.exec_cmd("wl-paste --type text --watch cliphist store")   -- Stores only text data
     hl.exec_cmd("wl-paste --type image --watch cliphist store")  -- Stores only image data
 end)
