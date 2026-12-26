@@ -1,7 +1,8 @@
 # Monochrome notifications. Red is reserved for critical.
 font=JetBrainsMono Nerd Font Mono 11
 background-color=#0f0f0f
-text-color=#e6e6e6
+text-color=#ababab
+format=<span foreground="#e6e6e6" weight="semibold">%s</span>\n%b
 border-color=#2a2a2a
 border-size=1
 border-radius=0
@@ -12,6 +13,9 @@ default-timeout=5000
 layer=overlay
 anchor=bottom-right
 max-visible=5
+
+[grouped]
+format=(%g) <span foreground="#e6e6e6" weight="semibold">%s</span>\n%b
 
 [urgency=low]
 text-color=#6e6e6e
