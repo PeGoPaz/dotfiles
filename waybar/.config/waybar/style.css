@@ -1,5 +1,5 @@
-/* Monochrome: bg #0f0f0f, surface #1a1a1a, border #2a2a2a, muted #6e6e6e,
-   text #e6e6e6. Accent #c678dd marks focus only. #ff6b6b is critical only. */
+/* Monochrome: bg #0f0f0f, surface #1a1a1a, border #2a2a2a, muted #919191,
+   text #e6e6e6. Accent #c678dd marks focus and today. #ff6b6b is critical only. */
 
 * {
     border: none;
@@ -26,7 +26,7 @@ window#waybar #hyprland-workspaces button {
     padding: 0 5px;
     margin: 0 2px;
     background: transparent;
-    color: #6e6e6e;
+    color: #919191;
     box-shadow: none;
     text-shadow: none;
     border: none;
@@ -35,7 +35,7 @@ window#waybar #hyprland-workspaces button {
 
 window#waybar #workspaces button label,
 window#waybar #hyprland-workspaces button label {
-    color: #6e6e6e;
+    color: #919191;
 }
 
 window#waybar #workspaces button:hover,
@@ -66,7 +66,8 @@ window#waybar #workspaces button.focused,
 window#waybar #hyprland-workspaces button.active,
 window#waybar #hyprland-workspaces button.focused {
     color: #c678dd;
-    background: #1a1a1a;
+    background: transparent;
+    box-shadow: inset 0 2px #c678dd;
 }
 
 window#waybar #workspaces button.active label,
@@ -76,15 +77,33 @@ window#waybar #hyprland-workspaces button.focused label {
     color: #c678dd;
 }
 
-#window {
-    color: #6e6e6e;
+#window,
+#clock.date {
+    color: #919191;
+    margin-left: 8px;
+    padding: 0 14px;
+    background-image: linear-gradient(#393939, #393939);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 1px 12px;
 }
 
-/* Right modules */
-#mpris {
-    padding: 0 10px;
-    background-color: transparent;
-    color: #6e6e6e;
+window#waybar.empty #window {
+    background-image: none;
+}
+
+#clock.time {
+    font-weight: bold;
+}
+
+tooltip {
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    padding: 12px;
+}
+
+tooltip label {
+    color: #e6e6e6;
 }
 
 /* Load: three bare numbers, muted - cpu temp, cpu load, ram used */
@@ -93,7 +112,7 @@ window#waybar #hyprland-workspaces button.focused label {
 #memory {
     padding: 0 0 0 8px;
     background-color: transparent;
-    color: #6e6e6e;
+    color: #919191;
 }
 
 #temperature {
@@ -108,7 +127,7 @@ window#waybar #hyprland-workspaces button.focused label {
 #custom-asus {
     padding: 0 10px;
     background-color: transparent;
-    color: #6e6e6e;
+    color: #919191;
 }
 
 #wireplumber {
@@ -128,11 +147,11 @@ window#waybar #hyprland-workspaces button.focused label {
 
 #bluetooth.off,
 #bluetooth.disabled {
-    color: #6e6e6e;
+    color: #919191;
 }
 
 #battery,
-#clock,
+#clock.time,
 #tray,
 #custom-tray-icon {
     padding: 0 10px;
